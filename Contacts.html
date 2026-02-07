@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact Me | Portfolio</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      /* Matching White & Blue Palette */
+      --primary: #2563EB;       /* Royal Blue */
+      --primary-dark: #1E40AF;  /* Dark Blue */
+      --primary-light: #EFF6FF; /* Very Light Blue */
+      --primary-fade: rgba(37, 99, 235, 0.05);
+      --text-dark: #0F172A;     /* Dark Text */
+      --text-gray: #64748B;     /* Light Text */
+      --bg: #F8FAFC;            /* Background */
+      --white: #ffffff;
+      --nav-height: 80px;
+      --radius: 20px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text-dark);
+    }
+
+    a { text-decoration: none; }
+
+    /* ---------- HEADER ---------- */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: var(--nav-height);
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6%;
+      box-shadow: 0 4px 20px rgba(37, 99, 235, 0.05);
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    nav ul {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    nav a {
+      color: var(--text-dark);
+      font-weight: 500;
+      position: relative;
+      transition: 0.3s;
+    }
+
+    nav a.active,
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: 0.3s;
+    }
+
+    nav a:hover::after,
+    nav a.active::after {
+      width: 100%;
+    }
+
+    /* ---------- MAIN LAYOUT ---------- */
+    main {
+      padding: 140px 6% 80px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .contact-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .contact-header h2 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+
+    .contact-header p {
+      color: var(--text-gray);
+      font-size: 1.1rem;
+    }
+
+    /* ---------- CONTACT WRAPPER ---------- */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    /* ---------- LEFT SIDE: INFO CARD (WITH BEAUTIFUL HOVER) ---------- */
+    .info-card {
+      background: var(--white);
+      padding: 40px;
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+      border: 1px solid #e2e8f0;
+      border-top: 4px solid transparent; /* Placeholder for the border reveal */
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy transition */
+    }
+
+    /* HOVER EFFECT FOR THE WHOLE CARD */
+    .info-card:hover {
+      transform: translateY(-10px); /* Lifts up */
+      box-shadow: 0 25px 50px rgba(37, 99, 235, 0.15); /* Glows blue */
+      border-top: 4px solid var(--primary); /* Blue top line appears */
+    }
+
+    .info-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      color: var(--text-dark);
+    }
+
+    .info-desc {
+      color: var(--text-gray);
+      font-size: 0.95rem;
+      margin-bottom: 30px;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    /* HOVER EFFECT FOR INDIVIDUAL ITEMS */
+    .contact-item:hover {
+      background: var(--primary-light); /* Light blue background */
+      transform: translateX(8px); /* Slides to the right */
+    }
+
+    .icon-box {
+      width: 45px;
+      height: 45px;
+      background: var(--primary);
+      color: white;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .contact-item:hover .icon-box {
+      transform: scale(1.1) rotate(-5deg); /* Icon pops and rotates */
+    }
+
+    .contact-text h4 {
+      font-size: 0.85rem;
+      color: var(--text-gray);
+      font-weight: 500;
+    }
+
+    .contact-text p {
+      font-size: 1rem;
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    /* Social Links */
+    .social-container {
+      margin-top: 30px;
+      padding-top: 25px;
+      border-top: 1px solid #e2e8f0;
+    }
+    
+    .social-title {
+      font-size: 0.9rem;
+      color: var(--text-gray);
+      margin-bottom: 15px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 15px;
+    }
+
+    .social-links a {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.3s;
+    }
+
+    .social-links a:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-5px); /* Jumps up */
+      box-shadow: 0 8px 15px rgba(37, 99, 235, 0.3);
+    }
+
+    /* ---------- RIGHT SIDE: FORM CARD ---------- */
+    .form-card {
+      background: var(--white);
+      padding: 40px;
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+      border: 1px solid #e2e8f0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Top accent line */
+    .form-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--primary);
+    }
+
+    .form-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 25px;
+      color: var(--text-dark);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      background: #fcfcfc;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: #94a3b8;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+      background: white;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 140px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 50px;
+      border: none;
+      background: var(--primary);
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .submit-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 900px) {
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      header { justify-content: center; }
+      .contact-header h2 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">My Portfolio</div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="About.html">About</a></li>
+      <li><a href="Skills.html">Skills</a></li>
+      <li><a href="Projects.html">Projects</a></li>
+      <li><a href="Contacts.html" class="active">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  
+  <div class="contact-header">
+    <h2>Get In Touch</h2>
+    <p>Feel free to contact me for opportunities, collaborations, or queries.</p>
+  </div>
+
+  <div class="contact-wrapper">
+
+    <!-- Left Column: Contact Details -->
+    <div class="info-card">
+      <h3>Contact Info</h3>
+      <p class="info-desc">
+        I'm currently available for freelance work and full-time positions. Reach out via email or social media.
+      </p>
+
+      <div class="contact-list">
+        <!-- Email -->
+        <div class="contact-item">
+          <div class="icon-box">
+            <i class="fa-solid fa-envelope"></i>
+          </div>
+          <div class="contact-text">
+            <h4>Email</h4>
+            <p>pharshini809@gmail.com</p>
+          </div>
+        </div>
+
+        <!-- Phone -->
+        <div class="contact-item">
+          <div class="icon-box">
+            <i class="fa-solid fa-phone"></i>
+          </div>
+          <div class="contact-text">
+            <h4>Phone</h4>
+            <p>+91 9059274238</p>
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div class="contact-item">
+          <div class="icon-box">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+          <div class="contact-text">
+            <h4>Location</h4>
+            <p>India</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="social-container">
+        <h4 class="social-title">Follow Me</h4>
+        <div class="social-links">
+          <a href="https://www.linkedin.com/in/harshini-paramata-7706b9370" target="_blank">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a href="https://github.com/Harshini-321" target="_blank">
+            <i class="fa-brands fa-github"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Contact Form -->
+    <div class="form-card">
+      <h3>Send a Message</h3>
+      <form>
+        <div class="form-group">
+          <input type="text" placeholder="Your Name" required>
+        </div>
+        <div class="form-group">
+          <input type="email" placeholder="Your Email" required>
+        </div>
+        <div class="form-group">
+          <textarea placeholder="Your Message" required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">
+          Send Message <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </form>
+    </div>
+
+  </div>
+
+</main>
+
+</body>
+</html>
